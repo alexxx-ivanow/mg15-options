@@ -8,7 +8,7 @@ spl_autoload_register(function ($class) {
     $path = str_replace("Mg15\\Options", "", $class);
     $path = str_replace("\\", "/", $path);
 
-    $file = __DIR__ . "/lib/classes/" . $path . ".php";
+    $file = __DIR__ . "/lib/model/" . $path . ".php";
 
     if (file_exists($file)) {
         require_once $file;

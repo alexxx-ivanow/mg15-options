@@ -79,7 +79,6 @@ class mg15_options extends CModule
 
         if (!$connection->isTableExists($tableName)) {
             $instance->createDbTable();
-            // ALTER TABLE b_mg15_options MODIFY SORT IN DEFAULT 500;
         }
         // добавляем в поле таблицы SORT значение по умолчанию, из модели не устанавливается
         global $DB;

@@ -9,7 +9,7 @@ use Bitrix\Main\ORM\Fields\IntegerField;
 use Bitrix\Main\ORM\Fields\StringField;
 use Bitrix\Main\ORM\Fields\TextField;
 use Bitrix\Main\ORM\Fields\Validators\LengthValidator;
-use Bitrix\Main\Entity;
+//use Bitrix\Main\Entity;
 
 /**
  * Class OptionsTable
@@ -36,7 +36,7 @@ class OptionsTable extends DataManager
      */
     public static function getTableName()
     {
-        return 'b_mg15_options';
+        return 'mg15_options';
     }
 
     /**
@@ -55,7 +55,7 @@ class OptionsTable extends DataManager
                     'title' => Loc::getMessage('OPTIONS_ENTITY_ID_FIELD'),
                 ]
             ),
-            new StringField(
+            (new StringField(
                 'NAME',
                 [
                     'required' => true,
@@ -66,34 +66,24 @@ class OptionsTable extends DataManager
                     },
                     'title' => Loc::getMessage('OPTIONS_ENTITY_NAME_FIELD'),
                 ]
-            ),
-            new StringField(
-                'VALUE',
-                [
+            ))->configureNullable(true),
+            (new StringField('VALUE', [
+                    'title' => Loc::getMessage('OPTIONS_ENTITY_VALUE_FIELD'),
                     'validation' => function () {
                         return [
                             new LengthValidator(null, 255),
                         ];
                     },
-                    'title' => Loc::getMessage('OPTIONS_ENTITY_VALUE_FIELD'),
                 ]
-            ),
-            new TextField(
-                'DESCRIPTION',
-                [
-                    'title' => Loc::getMessage('OPTIONS_ENTITY_DESCRIPTION_FIELD'),
-                ]
-            ),
-            (new IntegerField('PICTURE', ['title' => Loc::getMessage('OPTIONS_ENTITY_PICTURE_FIELD')]
             ))->configureNullable(true),
-            /*(new IntegerField(
-                'PICTURE',
-                [
-                    'default' => null,
-                    'title' => Loc::getMessage('OPTIONS_ENTITY_PICTURE_FIELD'),
+            (new TextField('DESCRIPTION', [
+                    'title' => Loc::getMessage('OPTIONS_ENTITY_DESCRIPTION_FIELD')
                 ]
-            ))->configureNullable(true)   // Разрешаем NULL
-             ->setDefaultValue(null),*/
+            ))->configureNullable(true),
+            (new IntegerField('PICTURE', [
+                    'title' => Loc::getMessage('OPTIONS_ENTITY_PICTURE_FIELD')
+                ]
+            ))->configureNullable(true),
             new BooleanField(
                 'ACTIVE',
                 [
@@ -102,14 +92,10 @@ class OptionsTable extends DataManager
                     'title' => Loc::getMessage('OPTIONS_ENTITY_ACTIVE_FIELD'),
                 ]
             ),
-            //(new IntegerField('SORT', ['title' => Loc::getMessage('OPTIONS_ENTITY_SORT_FIELD')]))->configureDefaultValue(500),
-            new IntegerField('SORT', [
-                'default_value' => 500,
-                'title' => Loc::getMessage('OPTIONS_ENTITY_SORT_FIELD')
-            ]),
-            /*(new Entity\IntegerField('SORT'))
-            ->configureDefaultValue(500)
-            ->configureTitle(Loc::getMessage('OPTIONS_ENTITY_SORT_FIELD')),*/
+            (new IntegerField('SORT', [
+                    'title' => Loc::getMessage('OPTIONS_ENTITY_SORT_FIELD')
+                ]
+            ))->configureDefaultValue(500),
         ];
     }
 }

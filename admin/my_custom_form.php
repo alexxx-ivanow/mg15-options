@@ -32,7 +32,7 @@ if (
     && ($request->get('save') || $request->get('apply'))
 ) {
     /*echo '<pre>';
-    print_r($_REQUEST);
+    print_r($request->get('SORT'));
     echo '</pre>';*/
 
     $arFields = [
@@ -42,6 +42,10 @@ if (
         "DESCRIPTION" => $request->get('DESCRIPTION'),
         "SORT" => $request->get('SORT'),
     ];
+
+    if (!$request->get('SORT')) {
+        $arFields["SORT"] = 500;
+    }
 
     if ((int)$_REQUEST['PICTURE'] && $_REQUEST['PICTURE_del'] === 'Y') {
         CFile::Delete($_REQUEST['PICTURE']);
@@ -86,10 +90,6 @@ if (
         }
     } else {
         $arFields["PICTURE"] = null;
-    }
-
-    if (!$request->get('SORT')) {
-        $arFields["SORT"] = 500;
     }
 
     if ($ID > 0) {
